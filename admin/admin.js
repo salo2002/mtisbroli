@@ -74,21 +74,18 @@
     previews.set(path, url);
     return path;
   }
-  function pickFiles(input, multiple) {
-    return new Promise(resolve => {
-      input.value = '';
-      input.onchange = async () => {
-        const files = [...input.files].slice(0, multiple ? 12 : 1);
-        if (!files.length) return resolve([]);
-        toast('ფოტო მზადდება…');
-        const paths = [];
-        for (const f of files) {
-          try { paths.push(await processImage(f)); } catch (e) { toast('ეს ფაილი ფოტოდ ვერ წავიკითხე', 'bad'); }
-        }
-        resolve(paths);
-      };
-      input.click();
-    });
+  // The browser opens the file window itself (each input sits inside its button label);
+  // this only runs once files have been chosen.
+  async function readChosen(input, multiple) {
+    const files = [...input.files].slice(0, multiple ? 12 : 1);
+    input.value = ''; // so choosing the same file again still counts as a change
+    if (!files.length) return [];
+    toast('ფოტო მზადდება…');
+    const paths = [];
+    for (const f of files) {
+      try { paths.push(await processImage(f)); } catch (e) { toast('ეს ფაილი ფოტოდ ვერ წავიკითხე', 'bad'); }
+    }
+    return paths;
   }
 
   // ---------- login ----------
@@ -191,21 +188,13 @@
     $('#ed-gallery').innerHTML = (w.gallery || []).map((p, k) =>
       `<span class="thumb"><img src="${esc(src(p))}" alt=""><button type="button" class="rm" data-k="${k}" aria-label="ამოღება">×</button></span>`).join('');
   }
-  // The file input sits inside its button: its own click bubbles back up here
-  // and must be left alone, or the file window never opens.
-  const fromInput = e => e.target.matches('input[type=file]');
-
-  $('#ed-photo-input').closest('label').addEventListener('click', async e => {
-    if (fromInput(e)) return;
-    e.preventDefault();
-    const [p] = await pickFiles($('#ed-photo-input'), false);
-    if (p) { S.works[S.editing].image = p; renderEditorPhotos(); }
+  $('#ed-photo-input').addEventListener('change', async e => {
+    const [p] = await readChosen(e.target, false);
+    if (p && S.editing !== null) { S.works[S.editing].image = p; renderEditorPhotos(); }
   });
-  $('#ed-gallery-input').closest('label').addEventListener('click', async e => {
-    if (fromInput(e)) return;
-    e.preventDefault();
-    const ps = await pickFiles($('#ed-gallery-input'), true);
-    if (ps.length) { const w = S.works[S.editing]; w.gallery = [...(w.gallery || []), ...ps]; renderEditorPhotos(); }
+  $('#ed-gallery-input').addEventListener('change', async e => {
+    const ps = await readChosen(e.target, true);
+    if (ps.length && S.editing !== null) { const w = S.works[S.editing]; w.gallery = [...(w.gallery || []), ...ps]; renderEditorPhotos(); }
   });
   $('#ed-gallery').addEventListener('click', e => {
     const b = e.target.closest('.rm'); if (!b) return;
@@ -264,19 +253,21 @@
     const row = e.target.closest('.cat-row'); if (!row || !e.target.dataset.f) return;
     S.cats[row.dataset.k][e.target.dataset.f] = e.target.value; markDirty('cats');
   });
-  $('#cats-list').addEventListener('change', () => renderFilter());
-  $('#cats-list').addEventListener('click', async e => {
-    const row = e.target.closest('.cat-row'); if (!row || fromInput(e)) return;
-    const act = e.target.closest('[data-act]'); if (!act) return;
-    const c = S.cats[row.dataset.k];
-    if (act.dataset.act === 'del') {
-      if (!confirm(`წავშალო კატეგორია „${c.name_ka}“?`)) return;
-      S.cats.splice(row.dataset.k, 1); markDirty('cats'); renderCats(); renderFilter();
-    } else if (act.dataset.act === 'cover') {
-      e.preventDefault();
-      const [p] = await pickFiles(act.querySelector('input'), false);
-      if (p) { c.cover = p; markDirty('cats'); renderCats(); }
+  $('#cats-list').addEventListener('change', async e => {
+    const row = e.target.closest('.cat-row');
+    if (row && e.target.matches('input[type=file]')) {
+      const [p] = await readChosen(e.target, false);
+      if (p) { S.cats[row.dataset.k].cover = p; markDirty('cats'); renderCats(); }
+      return;
     }
+    renderFilter();
+  });
+  $('#cats-list').addEventListener('click', e => {
+    const row = e.target.closest('.cat-row'); if (!row) return;
+    const act = e.target.closest('[data-act=del]'); if (!act) return;
+    const c = S.cats[row.dataset.k];
+    if (!confirm(`წავშალო კატეგორია „${c.name_ka}“?`)) return;
+    S.cats.splice(row.dataset.k, 1); markDirty('cats'); renderCats(); renderFilter();
   });
   $('#add-cat').addEventListener('click', () => {
     const name = prompt('ახალი კატეგორიის სახელი (ქართულად):');
@@ -318,10 +309,10 @@
     const k = e.target.dataset.k; if (!k) return;
     S.site[k] = e.target.value; markDirty('site');
   });
-  $('#site-form').addEventListener('click', async e => {
-    const l = e.target.closest('[data-img]'); if (!l || fromInput(e)) return;
-    e.preventDefault();
-    const [p] = await pickFiles(l.querySelector('input'), false);
+  $('#site-form').addEventListener('change', async e => {
+    const l = e.target.closest('[data-img]');
+    if (!l || !e.target.matches('input[type=file]')) return;
+    const [p] = await readChosen(e.target, false);
     if (p) { S.site[l.dataset.img] = p; markDirty('site'); renderSite(); }
   });
 
