@@ -191,12 +191,18 @@
     $('#ed-gallery').innerHTML = (w.gallery || []).map((p, k) =>
       `<span class="thumb"><img src="${esc(src(p))}" alt=""><button type="button" class="rm" data-k="${k}" aria-label="ამოღება">×</button></span>`).join('');
   }
+  // The file input sits inside its button: its own click bubbles back up here
+  // and must be left alone, or the file window never opens.
+  const fromInput = e => e.target.matches('input[type=file]');
+
   $('#ed-photo-input').closest('label').addEventListener('click', async e => {
+    if (fromInput(e)) return;
     e.preventDefault();
     const [p] = await pickFiles($('#ed-photo-input'), false);
     if (p) { S.works[S.editing].image = p; renderEditorPhotos(); }
   });
   $('#ed-gallery-input').closest('label').addEventListener('click', async e => {
+    if (fromInput(e)) return;
     e.preventDefault();
     const ps = await pickFiles($('#ed-gallery-input'), true);
     if (ps.length) { const w = S.works[S.editing]; w.gallery = [...(w.gallery || []), ...ps]; renderEditorPhotos(); }
@@ -260,7 +266,7 @@
   });
   $('#cats-list').addEventListener('change', () => renderFilter());
   $('#cats-list').addEventListener('click', async e => {
-    const row = e.target.closest('.cat-row'); if (!row) return;
+    const row = e.target.closest('.cat-row'); if (!row || fromInput(e)) return;
     const act = e.target.closest('[data-act]'); if (!act) return;
     const c = S.cats[row.dataset.k];
     if (act.dataset.act === 'del') {
@@ -313,7 +319,7 @@
     S.site[k] = e.target.value; markDirty('site');
   });
   $('#site-form').addEventListener('click', async e => {
-    const l = e.target.closest('[data-img]'); if (!l) return;
+    const l = e.target.closest('[data-img]'); if (!l || fromInput(e)) return;
     e.preventDefault();
     const [p] = await pickFiles(l.querySelector('input'), false);
     if (p) { S.site[l.dataset.img] = p; markDirty('site'); renderSite(); }
