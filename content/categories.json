@@ -1,0 +1,14 @@
+[
+  { "id": "necklaces", "name_ka": "ყელსაბამი", "name_en": "Necklaces", "cover": "" },
+  { "id": "earrings", "name_ka": "საყურე", "name_en": "Earrings", "cover": "" },
+  { "id": "rings", "name_ka": "ბეჭედი", "name_en": "Rings", "cover": "" },
+  { "id": "bracelets", "name_ka": "სამაჯური", "name_en": "Bracelets", "cover": "" },
+  { "id": "brooches", "name_ka": "გულსაბნევი", "name_en": "Brooches", "cover": "" },
+  { "id": "hair-clips", "name_ka": "თმის სამაგრი", "name_en": "Hair clips", "cover": "" },
+  { "id": "sets", "name_ka": "კომპლექტი", "name_en": "Sets", "cover": "" },
+  { "id": "crosses", "name_ka": "ჯვარი", "name_en": "Crosses", "cover": "" },
+  { "id": "pendants", "name_ka": "გულსაკიდი", "name_en": "Pendants", "cover": "" },
+  { "id": "boxes", "name_ka": "ზარდახშა", "name_en": "Jewellery boxes", "cover": "" },
+  { "id": "corporate", "name_ka": "კორპორატიული შეკვეთები", "name_en": "Corporate orders", "cover": "" },
+  { "id": "other", "name_ka": "სხვა", "name_en": "Other", "cover": "" }
+]
