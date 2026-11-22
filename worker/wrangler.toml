@@ -1,0 +1,13 @@
+name = "mtisbroli-admin"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "salo2002/mtisbroli"
+BRANCH = "main"
+ALLOWED_ORIGINS = "https://mtisbroli.com,https://www.mtisbroli.com,http://localhost:5174"
+
+# Secrets (set once with `npx wrangler secret put NAME`, never written here):
+#   GITHUB_TOKEN    fine-grained GitHub token, this repo only, "Contents: read and write"
+#   ADMIN_PASSWORD  the password Natia types on mtisbroli.com/admin
+#   SESSION_SECRET  any long random text

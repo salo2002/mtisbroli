@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>მართვა — მთის ბროლი</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login" class="login" hidden>
+    <form class="login-card" id="login-form">
+      <svg class="mark" viewBox="0 0 64 28" aria-hidden="true"><path d="M2 26 L18 8 L26 16 L36 3 L48 17 L54 11 L62 26"/></svg>
+      <h1 class="serif">მთის ბროლი</h1>
+      <p class="muted">საიტის მართვა</p>
+      <label for="password">პაროლი</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button class="btn primary big" type="submit">შესვლა</button>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand serif" href="/" target="_blank" rel="noopener">მთის ბროლი<span class="dot">.</span> <small>საიტის ნახვა ↗</small></a>
+        <button class="btn ghost" id="logout" type="button">გასვლა</button>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="works" aria-selected="true">ნამუშევრები</button>
+        <button class="tab" role="tab" data-tab="cats" aria-selected="false">კატეგორიები</button>
+        <button class="tab" role="tab" data-tab="site" aria-selected="false">ტექსტები და კონტაქტი</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section data-panel="works">
+        <div class="toolbar">
+          <button class="btn primary big" id="add-work" type="button">＋ ახალი ნამუშევარი</button>
+          <label class="filter">
+            <span>კატეგორია:</span>
+            <select id="filter"></select>
+          </label>
+        </div>
+        <p class="hint">დააჭირე ნამუშევარს, რომ შეცვალო ფოტო ან ტექსტი. ახლები ჩანს პირველ რიგში.</p>
+        <div class="grid" id="works-grid"></div>
+        <button class="btn ghost more" id="more" type="button" hidden>მეტის ჩვენება</button>
+      </section>
+
+      <section data-panel="cats" hidden>
+        <div class="toolbar">
+          <button class="btn primary big" id="add-cat" type="button">＋ ახალი კატეგორია</button>
+        </div>
+        <p class="hint">ცარიელი კატეგორიები საიტზე არ ჩანს, სანამ მათში ნამუშევარს არ დაამატებ.</p>
+        <div id="cats-list" class="cats-list"></div>
+      </section>
+
+      <section data-panel="site" hidden>
+        <div class="form-card" id="site-form"></div>
+      </section>
+    </main>
+
+    <div class="savebar" id="savebar">
+      <span id="save-status">ცვლილებები არ არის</span>
+      <button class="btn primary big" id="save" type="button" disabled>შენახვა და გამოქვეყნება</button>
+    </div>
+  </div>
+
+  <!-- Work editor -->
+  <dialog id="editor" class="editor">
+    <form method="dialog" class="editor-inner" id="editor-form">
+      <header class="editor-head">
+        <h2 id="editor-title">ნამუშევარი</h2>
+        <button class="icon-btn" value="close" aria-label="დახურვა">×</button>
+      </header>
+      <div class="editor-body">
+        <div class="photo-col">
+          <div class="main-photo" id="ed-photo"></div>
+          <label class="btn big file-btn">
+            <input type="file" accept="image/*" id="ed-photo-input" hidden>
+            <span id="ed-photo-label">📷 ფოტოს არჩევა</span>
+          </label>
+          <h3>დამატებითი ფოტოები</h3>
+          <div class="extra" id="ed-gallery"></div>
+          <label class="btn file-btn">
+            <input type="file" accept="image/*" multiple id="ed-gallery-input" hidden>
+            ＋ ფოტოს დამატება
+          </label>
+        </div>
+        <div class="fields-col">
+          <label><span>კატეგორია <b class="req">*</b></span>
+            <select id="ed-category" required></select>
+          </label>
+          <label>სახელი (ქართულად)
+            <input id="ed-title-ka" type="text" placeholder="მაგ.: ლურჯი ყვავილი">
+          </label>
+          <label>სახელი (ინგლისურად)
+            <input id="ed-title-en" type="text" placeholder="e.g. Blue Bloom">
+          </label>
+          <label>აღწერა (ქართულად)
+            <textarea id="ed-desc-ka" rows="3" placeholder="მაგ.: ვერცხლი, ტიხრული მინანქარი"></textarea>
+          </label>
+          <label>აღწერა (ინგლისურად)
+            <textarea id="ed-desc-en" rows="3" placeholder="e.g. Silver, cloisonné enamel"></textarea>
+          </label>
+          <label class="check">
+            <input id="ed-featured" type="checkbox"> მთავარ გვერდზე „ახალ ნამუშევრებში“ ჩვენება
+          </label>
+        </div>
+      </div>
+      <footer class="editor-foot">
+        <button class="btn danger" type="button" id="ed-delete">წაშლა</button>
+        <button class="btn primary big" type="button" id="ed-done">მზადაა</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
