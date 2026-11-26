@@ -4,9 +4,9 @@
   // ---- UI text (content itself lives in /content/*.json) ----
   const T = {
     ka: {
-      name: 'მთის ბროლი', nav_works: 'ნამუშევრები', nav_about: 'ჩემ შესახებ', nav_contact: 'კონტაქტი',
+      name: 'მთის ბროლი', nav_works: 'ნამუშევრები', nav_about: 'ჩემს შესახებ', nav_contact: 'კონტაქტი',
       cta: 'ნამუშევრების ნახვა →', categories: 'კატეგორიები', all_works: 'ყველა ნამუშევარი →',
-      new_works: 'ახალი ნამუშევრები', works_title: 'ნამუშევრები', all: 'ყველა', about_title: 'ჩემ შესახებ',
+      new_works: 'ახალი ნამუშევრები', works_title: 'ნამუშევრები', all: 'ყველა', about_title: 'ჩემს შესახებ',
       address: 'მისამართი', phone: 'ტელეფონი', social: 'სოციალური', empty: 'ამ კატეგორიაში ჯერ ნამუშევრები არ არის.',
       count: n => `${n}`, langBtn: 'EN', title: 'მთის ბროლი — ტიხრული მინანქარი'
     },
