@@ -47,7 +47,7 @@ button { font: inherit; color: inherit; }
 .topbar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 22px; }
 .brand:hover { color: var(--ink); }
-.brand-mark { width: 44px; height: 20px; fill: none; stroke: var(--cobalt); stroke-width: 2.4; stroke-linejoin: round; }
+.brand-mark { width: auto; height: 24px; display: block; }
 .nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500; }
 .nav a { color: var(--ink); padding: 8px 0; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--cobalt); }
@@ -56,9 +56,10 @@ button { font: inherit; color: inherit; }
 
 /* Hero */
 .hero { position: relative; height: min(640px, 78vh); min-height: 460px; border-radius: var(--radius); overflow: hidden; background: var(--tile); display: flex; align-items: flex-end; }
-.hero > img { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hero > img:not(.hero-mountain) { position: absolute; top: 0; right: 0; bottom: 0; width: 56%; height: 100%; object-fit: cover; object-position: 30% 50%; }
 .hero.has-img .hero-text { max-width: 44%; }
-.hero-mountain { position: absolute; left: 0; top: 48px; width: 70%; opacity: .55; fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+.hero-mountain { position: absolute; left: 56px; top: 56px; width: min(46%, 460px); height: auto; }
+.hero.has-img .hero-mountain { width: min(calc(44% - 112px), 440px); }
 .hero-art { position: absolute; right: 16%; top: 50%; width: 300px; height: 300px; margin-top: -150px; }
 .hero-text { position: relative; z-index: 1; padding: 56px; max-width: 600px; }
 .hero h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 72px); line-height: 1.1; }
@@ -151,9 +152,10 @@ main:not(.is-home) + .footer { border-top: 1px solid var(--line); margin-top: 11
   .nav { order: 3; width: 100%; margin-left: 0; gap: 4px 20px; font-size: 14px; }
   .hero-text { padding: 28px 24px; }
   .hero.has-img { flex-direction: column; align-items: stretch; height: auto; min-height: 0; }
-  .hero.has-img > img { position: static; width: 100%; height: 300px; }
+  .hero.has-img > img:not(.hero-mountain) { position: static; width: 100%; height: 300px; }
   .hero.has-img .hero-text { max-width: none; }
-  .hero.has-img .hero-mountain { display: none; }
+  .hero.has-img .hero-mountain { position: static; order: 2; width: 62%; margin: 28px 24px 0; }
+  .hero.has-img .hero-text { order: 3; padding-top: 20px; }
   .lb-main { height: 56vh; }
   .hero-art { top: 28px; right: 50%; margin-right: -80px; width: 160px; height: 160px; }
   .section { padding-top: 72px; }

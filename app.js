@@ -69,11 +69,11 @@
     const shown = (featured.length ? featured : newest()).slice(0, 8);
     const hero = s.hero_image
       ? `<section class="wrap"><div class="hero has-img">
-          <svg class="hero-mountain" viewBox="0 0 600 160" aria-hidden="true"><path d="M0 158 L120 40 L190 100 L280 10 L380 110 L430 70 L520 140 L600 158"/></svg>
+          <img class="hero-mountain" src="/images/mountains.png" alt="">
           <img src="${esc(s.hero_image)}" alt="">
           <div class="hero-text">`
       : `<section class="wrap"><div class="hero">
-          <svg class="hero-mountain" viewBox="0 0 600 160" aria-hidden="true"><path d="M0 158 L120 40 L190 100 L280 10 L380 110 L430 70 L520 140 L600 158"/></svg>
+          <img class="hero-mountain" src="/images/mountains.png" alt="">
           <svg class="hero-art" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#B9C2CC" stroke-width="1.6"><ellipse cx="50" cy="50" rx="34" ry="46" fill="#1E3A9E"/><ellipse cx="50" cy="50" rx="26" ry="37" fill="#2C8FB0"/><circle cx="50" cy="50" r="15" fill="#F3F1EC"/><circle cx="50" cy="50" r="6" fill="#B8344A"/><path d="M50 13 L50 35 M50 65 L50 87 M24 50 L35 50 M65 50 L76 50" fill="none"/></g><ellipse cx="50" cy="50" rx="37" ry="49" fill="none" stroke="#B9C2CC" stroke-width="3"/></svg>
           <div class="hero-text">`;
 
